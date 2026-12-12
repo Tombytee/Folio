@@ -1,4 +1,4 @@
-name: Build APK
+name: Build and Release Folio
 
 on:
   push:
@@ -23,23 +23,31 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build APK
+      - name: Read version
+        id: ver
         run: |
-          gradle assembleRelease --no-daemon --stacktrace || gradle assembleDebug --no-daemon --stacktrace
+          V=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          echo "name=$V" >> "$GITHUB_OUTPUT"
 
-      - name: Collect APK
+      - name: Build release APK
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace || gradle assembleRelease --no-daemon --stacktrace -PnoMinify=true
+
+      - name: Prepare APK
         run: |
           mkdir -p out
-          cp "$(find app/build/outputs/apk -name '*.apk' | head -n 1)" out/DocViewer.apk
+          cp "$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)" "out/Folio-${{ steps.ver.outputs.name }}.apk"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: DocViewer-apk
-          path: out/DocViewer.apk
+          name: Folio-apk
+          path: out/*.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.${{ github.run_number }}
-          name: Doc Viewer v1.${{ github.run_number }}
-          files: out/DocViewer.apk
+          tag_name: v${{ steps.ver.outputs.name }}
+          name: Folio v${{ steps.ver.outputs.name }}
+          body_path: RELEASE_NOTES.md
+          files: out/Folio-${{ steps.ver.outputs.name }}.apk
+          make_latest: true
