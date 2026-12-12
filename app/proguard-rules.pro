@@ -1,0 +1,14 @@
+-ignorewarnings
+-keep class org.apache.poi.** { *; }
+-keep class org.apache.commons.** { *; }
+-dontwarn org.apache.**
+-dontwarn javax.**
+-dontwarn java.awt.**
+-dontwarn org.w3c.**
+-dontwarn org.slf4j.**
+-dontwarn aQute.**
+-dontwarn com.graphbuilder.**
+-dontwarn de.rototor.**
+-dontwarn net.sf.saxon.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.osgi.**

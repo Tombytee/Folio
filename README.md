@@ -1,7 +1,9 @@
-# Doc Viewer (PDF + DOC/DOCX)
+# Folio
 
-1. GitHub पर नई repository बनाओ (Public या Private).
-2. इस folder की सारी files (".github" folder समेत) upload / push करो.
-3. Repository में Actions टैब खोलो — "Build APK" अपने आप चलेगा (~5-8 मिनट).
-4. Build पूरा होने पर Releases सेक्शन में DocViewer.apk मिलेगा. फोन में डाउनलोड करके install करो
-   (Settings में "Install unknown apps" allow करना पड़ेगा).
+Lightweight document viewer for Android (35 file formats) with built-in GitHub updates.
+
+## Naya version release karna
+1. `app/build.gradle.kts` mein `versionCode` +1 aur `versionName` badlo (jaise "1.1").
+2. `RELEASE_NOTES.md` mein naye version ke notes likho.
+3. GitHub par commit karo. Actions apne aap APK banakar Releases mein `v1.1` ke naam se daal dega.
+4. Phone mein Folio kholte hi update dialog aa jayega (ya "Check for updates" dabao).
